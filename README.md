@@ -44,3 +44,12 @@ Semua harga diatur di `site/katalog.js`:
 - Promo berhenti otomatis saat lewat `promo.selesai` atau saat `promo.sisa` menjadi 0.
 
 Deskripsi di `site/index.html` dan gambar `site/assets/katalog/og-katalog.jpg` tidak berubah otomatis. Ganti keduanya setelah promo selesai.
+
+## Melacak asal pembeli
+
+Tambahkan `?src=` di link katalog yang dibagikan. Pesan WhatsApp dari pengunjung link itu otomatis diberi keterangan asal, misalnya "(dari TikTok)".
+
+- TikTok: `https://ridhofebriaan.github.io/undangan-bercerita/?src=tiktok`
+- Instagram: `https://ridhofebriaan.github.io/undangan-bercerita/?src=instagram`
+
+Nama platform diatur di `asal` pada `site/katalog.js`. Kode lain juga bisa dipakai, misalnya `?src=brosur`. Asal disimpan 30 hari di perangkat pengunjung, dan `?src` yang baru menggantikan yang lama.

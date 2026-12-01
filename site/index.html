@@ -160,7 +160,27 @@
   <script>
     (function () {
       var K = window.KATALOG;
-      function wa(text) { return "https://wa.me/" + K.wa + "?text=" + encodeURIComponent(text); }
+      // Asal pengunjung dari ?src=... disimpan 30 hari di perangkatnya, supaya tetap tercatat saat ia kembali tanpa ?src.
+      // ?src yang baru menggantikan yang lama. Isi ?src hanya boleh huruf, angka, dan spasi (maksimal 24 karakter).
+      function bacaAsal() {
+        var KUNCI = "fb-asal", MASA = 30 * 864e5, kode = "";
+        function rapikan(x) { return String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 24).trim(); }
+        kode = rapikan(new URLSearchParams(location.search).get("src"));
+        try {
+          if (kode) {
+            localStorage.setItem(KUNCI, JSON.stringify({ kode: kode, waktu: Date.now() }));
+          } else {
+            var simpanan = JSON.parse(localStorage.getItem(KUNCI));
+            if (simpanan && Date.now() - simpanan.waktu < MASA) kode = rapikan(simpanan.kode);
+            else localStorage.removeItem(KUNCI);
+          }
+        } catch (e) { /* penyimpanan diblokir: cukup pakai ?src dari alamat */ }
+        if (!kode) return "";
+        var daftarAsal = K.asal || {};
+        return Object.prototype.hasOwnProperty.call(daftarAsal, kode) ? daftarAsal[kode] : kode.charAt(0).toUpperCase() + kode.slice(1);
+      }
+      var asal = bacaAsal();
+      function wa(text) { return "https://wa.me/" + K.wa + "?text=" + encodeURIComponent(text + (asal ? " (dari " + asal + ")" : "")); }
       function rp(n) { return "Rp" + n.toLocaleString("id-ID"); }
       function rb(n) { return "Rp" + Math.round(n / 1000) + "rb"; }
       function el(tag, cls, text) {

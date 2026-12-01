@@ -2,6 +2,20 @@
 // siap: false = tampil sebagai "Segera hadir" tanpa tombol demo/pesan.
 window.KATALOG = {
   wa: "6285156040021",
+  // Asal pengunjung: link ?src=tiktok membuat pesan WhatsApp berakhiran "(dari TikTok)".
+  // Kode yang tidak ada di daftar tetap tercatat apa adanya, misalnya ?src=brosur menjadi "(dari Brosur)".
+  asal: {
+    tiktok: "TikTok",
+    instagram: "Instagram",
+    ig: "Instagram",
+    facebook: "Facebook",
+    fb: "Facebook",
+    youtube: "YouTube",
+    threads: "Threads",
+    whatsapp: "WhatsApp",
+    wa: "WhatsApp",
+    google: "Google",
+  },
   // Harga Perkenalan. Kurangi "sisa" setiap ada pembayaran masuk (bukan chat yang bertanya).
   // Promo berhenti sendiri saat lewat "selesai" atau "sisa" = 0. Setelah itu kartu memakai harga "setelah" di paket.
   promo: {
