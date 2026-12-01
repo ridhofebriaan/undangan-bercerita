@@ -1315,11 +1315,12 @@
     var IKON = {
       mempelai: '<path d="M12 20s-7-4.4-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',
       galeri: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-5 4 4 2-2 3 3"/>',
+      kisah: '<path d="M12 7c-2-1.6-4.6-2-8-2v13c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V5c-3.4 0-6 .4-8 2zM12 7v13"/>',
       countdown: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/>',
       acara: '<path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
       rsvp: '<path d="M4 6h16v10H8l-4 4z"/>',
     };
-    var MENU = [["mempelai", "Mempelai"], [document.getElementById("galeri") ? "galeri" : "kisah", "Galeri"], ["countdown", "Tanggal"], ["acara", "Lokasi"], ["rsvp", "Ucapan"]]
+    var MENU = [["mempelai", "Mempelai"], document.getElementById("galeri") ? ["galeri", "Galeri"] : ["kisah", "Kisah"], ["countdown", "Tanggal"], ["acara", "Lokasi"], ["rsvp", "Ucapan"]]
       .filter(function (m) { return document.getElementById(m[0]); });
     if (D.menu !== false && MENU.length) {
       var nav = el("nav", "menu-bawah");

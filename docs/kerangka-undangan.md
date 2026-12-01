@@ -78,7 +78,7 @@ Mengikuti skill **warna-mewah** ([`docs/skills/warna-mewah/`](skills/warna-mewah
 - **Krem bukan pilihan bawaan.** Latar krem dengan serif dan emas adalah gaya bawaan desain AI, dan kalau dipakai terus semua tema terlihat sama. Krem atau gading **sesekali boleh**: jangan dipakai di dua undangan baru berturut-turut, dan paling banyak sepertiga tema di katalog. Butiran kertas di latar ikut diwarnai sesuai rona palet.
 - **Alur memilih:** cek dulu latar tema yang sudah ada di katalog. Lalu usulkan 3 palet yang lolos pemeriksa: minimal satu berlatar netral berona palet dan satu berlatar gelap dominan. User memilih, dan pilihan itu menjadi patokan berikutnya.
 
-  Latar tema saat ini: Minang gading hangat, Jawa krem sogan, Melayu krem (3 tema krem), Sunda abu kabut kebiruan, Bugis abu embun kehijauan, Batak abu putih, Bali abu putih poleng, Banjar abu netral `#ecebe6`, Atelier espresso gelap. Krem sudah 3 dari 11 tema, jadi undangan berikutnya sebaiknya tidak krem dulu.
+  Latar tema saat ini: Minang gading hangat, Jawa krem sogan, Melayu krem (3 tema krem), Sunda abu kabut kebiruan, Bugis abu embun kehijauan, Batak abu putih, Bali abu putih poleng, Banjar abu netral `#ecebe6`, Atelier espresso gelap, Aceh abu kehijauan `#eceee4`, Palembang abu merah muda `#f1eaec`, Betawi abu hangat `#f0ebe8`. Krem 3 dari 14 tema.
 
 ### 4.3 Huruf
 
@@ -138,6 +138,9 @@ Kombinasi yang sudah dipakai:
 - **Sunda (Siger Kencana):** hero `penuh` + `zoom`, profil `lingkaran` bergaris tipis, kisah `persegi` + `tirai`, galeri `berserak`.
 - **Bugis (Baju Bodo):** hero `siluet` atap rumah Bugis + `mekar`, profil `oval` + `mekar`, kisah `lengkung`, galeri `film`.
 - **Banjar (Sasirangan):** hero `oval` + `parallax`, profil `lengkung` + `tirai`, kisah `lingkaran` + `mekar`, galeri `kisi`.
+- **Aceh (Pinto Khop):** hero `siluet` gerbang Pinto Khop + `zoom`, profil `lengkung` + `mekar`, kisah `persegi` + `parallax`, garis tipis, ilustrasi tanpa galeri.
+- **Palembang (Songket Limas):** hero `persegi` + `tirai`, profil `oval` + `zoom`, kisah `lingkaran` + `zoom`, garis tipis, ilustrasi tanpa galeri.
+- **Betawi (Gigi Balang):** hero `lingkaran` + `zoom`, profil `lingkaran` + `tirai`, kisah `lengkung` + `tirai`, garis tipis, ilustrasi tanpa galeri.
 
 Zona waktu acara diatur lewat `zonaWaktu` di data.js: `"WIB"` (bawaan), `"WITA"` (Sulawesi, Bali, Kalimantan bagian timur dan selatan, NTB, NTT), atau `"WIT"` (Maluku, Papua).
 

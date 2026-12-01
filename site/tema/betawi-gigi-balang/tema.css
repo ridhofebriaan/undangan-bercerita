@@ -1,0 +1,118 @@
+/* Tema "Gigi Balang" (adat Betawi), kerangka v2 (docs/kerangka-undangan.md).
+   Palet Jingga Tua (skor warna-mewah 100): jingga bata tua, abu pucat hangat, cokelat muda, emas.
+   Digambar sendiri: rumah kebaya, lisplang gigi balang, kembang kelapa, melati.
+   Toile domain publik: pohon kelapa (Hortus Indicus Malabaricus, 1678), diwarnai jingga tua. */
+:root {
+  --bg: #f0ebe8;
+  --bg-outer: #e3dad5;
+  --surface: #f9f6f4;
+  --primary: #5e2f17;
+  --primary-ink: #f0ebe8;
+  --accent: #cfac6e;
+  --accent-text: #76551f;
+  --ink: #2b201a;
+  --muted: #5f4d44;
+  --line: rgba(94, 47, 23, 0.17);
+  --gelap: #5e2f17;
+  --cover-bg: #f0ebe8;
+  --font-display: "Rosarivo", Georgia, serif;
+  --font-name: "Rouge Script", cursive;
+  --font-body: "Cabin", system-ui, sans-serif;
+}
+/* Token bagian gelap ditaruh di .k2 karena kerangka.css mengisinya di sana */
+.k2 {
+  --on-gelap: #f0ebe8;
+  --on-gelap-lembut: color-mix(in srgb, var(--on-gelap) 86%, transparent);
+  --emas-terang: #cfac6e; /* 5,2:1 di jingga tua */
+  --butiran: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { font-size: 16px; }
+
+/* ---------- Cover: lisplang gigi balang, rumah kebaya di bawah pohon kelapa ---------- */
+.cover { background: var(--bg) var(--butiran); }
+.cover::before { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: url("aset/kelapa.webp") center bottom / cover no-repeat; opacity: 0.34;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.orn-cover { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.orn-cover::before { content: ""; position: absolute; inset: 0 0 auto; height: 64px; background: url("aset/lis.svg") center top / auto 64px repeat-x; filter: drop-shadow(0 6px 5px rgba(43, 32, 26, 0.28)); }
+.orn-cover::after { content: ""; position: absolute; inset: auto -12% 0; height: 34px; background: var(--primary); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.orn-cover .o1 { position: absolute; left: 50%; bottom: 25px; width: 236px; aspect-ratio: 380 / 200; margin-left: -118px; background: url("aset/rumah.svg") center bottom / contain no-repeat; z-index: 1; }
+.orn-cover .o2, .orn-cover .o3 { position: absolute; bottom: 8px; width: 128px; aspect-ratio: 320 / 260; background: url("aset/kembang.svg") center bottom / contain no-repeat; z-index: 2; }
+.orn-cover .o2 { left: -26px; }
+.orn-cover .o3 { right: -26px; }
+.cover-inner { z-index: 1; padding: 62px 34px 136px; background: radial-gradient(closest-side, var(--bg) 60%, transparent); }
+.label { font-family: var(--font-body); font-weight: 500; letter-spacing: 0.22em; font-size: 11.5px; color: var(--accent-text); }
+.couple { line-height: 0.95; }
+.couple .amp { font-family: var(--font-display); font-style: italic; font-size: 0.34em; margin: 6px 0; color: var(--accent-text); }
+.cover .couple { font-size: clamp(62px, 19vw, 78px); }
+.cover-date, .hero-date { font-family: var(--font-display); font-size: 17px; color: var(--ink); }
+.guest { margin: 20px 0 16px; }
+.guest-name { font-family: var(--font-display); font-size: 22px; color: var(--primary); }
+
+/* ---------- Hero: rumah kebaya dalam lingkaran, kembang kelapa di kanan kiri ---------- */
+.sec-hero { min-height: 0; }
+.sec-hero .lapis-b { background: url("aset/kelapa.webp") center bottom / 190% auto no-repeat; opacity: 0.16; }
+.sec-hero .bingkai-wadah { width: min(90%, 320px); margin: 24px auto 40px; }
+.sec-hero .bingkai-wadah::before, .sec-hero .bingkai-wadah::after { content: ""; position: absolute; z-index: 1; bottom: -22px; width: 124px; aspect-ratio: 320 / 260; background: url("aset/kembang.svg") center bottom / contain no-repeat; }
+.sec-hero .bingkai-wadah::before { left: -18px; rotate: -10deg; }
+.sec-hero .bingkai-wadah::after { right: -18px; rotate: 10deg; }
+.couple.big { font-size: clamp(68px, 21vw, 88px); }
+.hashtag { letter-spacing: 0.06em; font-size: 14px; color: var(--accent-text); }
+
+/* Tirai berakhir sedikit di luar bingkai supaya garis emas 1px tidak terpotong */
+.k2 .in .muncul-tirai, .k2.terbuka .sec-hero .muncul-tirai { clip-path: inset(-50px); }
+
+/* ---------- Bagian gelap: lisplang gigi balang mengikuti lengkung atas, kebun kelapa samar ---------- */
+.gelap .lapis-b { background: url("aset/kelapa.webp") center bottom / cover no-repeat; opacity: 0.12; filter: brightness(5) saturate(0.2); }
+.k2 .sec .tepi-kanan { display: none; }
+.k2 .sec .tepi-kiri { left: 0; right: 0; bottom: auto; width: 100%; height: 70px; opacity: 0.9; -webkit-mask: url("aset/lis-lengkung.svg") top center / 100% 70px no-repeat; mask: url("aset/lis-lengkung.svg") top center / 100% 70px no-repeat; }
+.k2 #app > .sec.gelap { padding-top: calc(100px + var(--lengkung)); }
+.sec-salam .bismillah { color: var(--on-gelap); }
+
+/* Pemisah judul: bintang empat */
+.k2 .orn-divider::after { border: 0; transform: none; top: -4px; width: 18px; height: 18px; margin-left: -9px; background: var(--emas-terang); -webkit-mask: url("aset/motif.svg") center / contain no-repeat; mask: url("aset/motif.svg") center / contain no-repeat; }
+.k2 .sec:not(.gelap) .orn-divider::after { background: var(--accent-text); }
+
+/* Kartu ayat: rumah kebaya di atas ayat */
+.sec-salam .ayat { margin-top: 40px; padding-top: 138px; position: relative; }
+.sec-salam .ayat::before { content: ""; position: absolute; left: 50%; top: 28px; width: 180px; aspect-ratio: 380 / 200; margin-left: -90px; background: url("aset/rumah-terang.svg") center / contain no-repeat; }
+.ayat .arabic { color: var(--primary); }
+.ayat-arti { font-style: normal; font-size: 15.5px; line-height: 1.75; }
+.ayat cite { color: var(--accent-text); }
+
+/* Pantun palang pintu */
+.sec-pembuka .lapis-b { background: url("aset/kelapa.webp") center bottom / 200% auto no-repeat; opacity: 0.14; }
+.orn-bunga { width: 104px; height: 84px; margin: 0 auto 10px; background: url("aset/kembang.svg") center / contain no-repeat; }
+.pembuka-text { font-family: var(--font-display); font-size: 18px; line-height: 1.8; color: var(--ink); white-space: pre-line; }
+
+/* Mempelai (bagian gelap) */
+.person-role { margin: 0 0 4px; font-weight: 500; font-size: 14px; color: var(--emas-terang); }
+.k2 .gelap .person-name { font-weight: 400; font-size: 25px; line-height: 1.25; color: var(--on-gelap); }
+.k2 .gelap .person-parents { color: var(--on-gelap-lembut); }
+.k2 .gelap .big-amp { color: var(--emas-terang); font-size: 64px; }
+.k2 .person-photo.bingkai { width: 232px; }
+
+/* Kisah, acara, ucapan */
+.k2 .kisah-kartu li { border: 1px solid var(--line); box-shadow: 0 18px 36px -26px rgba(43, 32, 26, 0.5); }
+.k2 .kisah-kartu .bingkai-lengkung { width: 186px; }
+.k2 .kisah-kartu .tl-title { font-weight: 400; font-size: 25px; }
+.sec-kisah .lapis-b, .sec-acara .lapis-b, .sec-streaming .lapis-b, .sec-rsvp .lapis-b { background: url("aset/kelapa.webp") center bottom / 190% auto no-repeat; opacity: 0.12; }
+.k2 .sec-title { font-size: 33px; }
+.k2 .event-name { font-weight: 400; font-size: 26px; }
+
+/* Penutup: rumah kebaya emas dan kembang kelapa */
+.k2 #app > .sec-penutup { padding-bottom: 222px; }
+.sec-penutup .lapis-d { background: url("aset/kembang-terang.svg") left -20px bottom 36px / 124px auto no-repeat, url("aset/kembang-terang.svg") right -20px bottom 36px / 124px auto no-repeat, url("aset/rumah.svg") center bottom 46px / 232px auto no-repeat; }
+.penutup-inner .couple { font-size: 64px; }
+.credit { background: var(--gelap); color: var(--on-gelap-lembut); }
+.credit a { color: var(--emas-terang); }
+.music-btn { background: var(--ink); }
+.music-btn svg { fill: var(--emas-terang); }
+
+@media (max-height: 700px) {
+  .orn-cover::before { height: 46px; background-size: auto 46px; }
+  .orn-cover .o1 { width: 150px; margin-left: -75px; }
+  .orn-cover .o2, .orn-cover .o3 { width: 92px; }
+  .cover-inner { padding: 46px 30px 92px; }
+  .cover .couple { font-size: 50px; }
+  .guest { margin: 10px 0 12px; }
+}
