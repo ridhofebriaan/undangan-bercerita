@@ -34,3 +34,13 @@ Buka http://localhost:8765/
 ## Menambah tema di katalog
 
 Tambah atau ubah entri di `site/katalog.js`.
+
+## Harga dan promo
+
+Semua harga diatur di `site/katalog.js`:
+
+- `harga` di tiap tema: harga normal. `paket` menentukan harga promo dan harga setelah promo.
+- `promo.sisa`: kurangi setiap ada pembayaran masuk, lalu commit dan push.
+- Promo berhenti otomatis saat lewat `promo.selesai` atau saat `promo.sisa` menjadi 0.
+
+Deskripsi di `site/index.html` dan gambar `site/assets/katalog/og-katalog.jpg` tidak berubah otomatis. Ganti keduanya setelah promo selesai.

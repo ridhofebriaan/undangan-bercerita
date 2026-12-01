@@ -48,6 +48,13 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 800; letter-spacing: -0
 .btn-light:hover { background: var(--butter); }
 .btn-sm { min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
 
+/* ---------- Harga promo ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.promo-bar { margin: 0; padding: 8px 16px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; line-height: 1.5; }
+.promo-bar .sisa { color: var(--butter); font-weight: 700; white-space: nowrap; }
+.tag.tag-unggulan { background: var(--ink); color: var(--butter); }
+.sticker s { color: var(--soft); font-weight: 500; }
+
 /* ---------- Header ---------- */
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--white) 90%, transparent); backdrop-filter: blur(10px); }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 64px; }
@@ -124,6 +131,10 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 800; letter-spacing: -0
 .tile.big h3 { margin-top: 6px; font-size: 32px; }
 .tile p { margin: 6px 0; font-size: 14px; color: var(--soft); }
 .tile .price { margin: 4px 0 12px; font-size: 18px; font-weight: 800; color: var(--ink); }
+.tile .price:has(s) { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.price s { color: #635d5b; font-size: 15px; font-weight: 500; }
+.price b { font-size: 25px; line-height: 1.2; letter-spacing: -0.02em; }
+.potongan { padding: 3px 10px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 13px; line-height: 1.4; white-space: nowrap; }
 .acts { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Fitur ---------- */
@@ -143,6 +154,14 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 800; letter-spacing: -0
 .addon b { display: block; font-family: var(--font-head); font-size: 19px; }
 .addon span { font-size: 14px; color: var(--soft); }
 .addon .rp { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; background: var(--butter); font-weight: 800; font-size: 15px; color: var(--ink); }
+/* Selama promo, label harga pindah ke bawah teks supaya tidak keluar dari kartu */
+.addon:has(s) { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.addon .rp { position: relative; }
+.addon .rp s { color: var(--soft); font-weight: 500; }
+.addon .rp b { display: inline; font: inherit; }
+.addon .rp .sr-only { font-size: inherit; padding: 0; }
+.addon .bonus { display: block; font-weight: 700; color: var(--ink); }
+.addon .bonus[hidden] { display: none; }
 
 /* ---------- Cara pesan ---------- */
 .steps { list-style: none; counter-reset: s; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }

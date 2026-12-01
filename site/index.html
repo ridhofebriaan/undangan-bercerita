@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff8f1">
   <title>FB Digital - Undangan Pernikahan Digital</title>
-  <meta name="description" content="Undangan nikah digital yang bikin tamu bilang wah. Jadi dalam 1x24 jam, mulai Rp 99 ribu, lengkap dengan nama tamu, musik, RSVP, dan amplop digital.">
+  <meta name="description" content="Undangan nikah digital yang bikin tamu bilang wah. Jadi dalam 1x24 jam, lengkap dengan nama tamu, musik, RSVP, dan amplop digital. Harga Perkenalan mulai Rp59 ribu s/d 31 Desember 2026, kuota 30 pasangan.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FB Digital - Undangan Pernikahan Digital">
-  <meta property="og:description" content="Pilih tema, kirim data, beres. Jadi dalam 1x24 jam, mulai Rp 99 ribu.">
+  <meta property="og:description" content="Pilih tema, kirim data, beres. Jadi dalam 1x24 jam. Harga Perkenalan mulai Rp59 ribu s/d 31 Desember 2026, kuota 30 pasangan.">
   <meta property="og:image" content="https://ridhofebriaan.github.io/undangan-bercerita/assets/katalog/og-katalog.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill=%27%23c4472f%27/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%23fff'%3EFB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="katalog.css">
 </head>
 <body>
+  <p class="promo-bar" id="promo" hidden></p>
   <header class="top">
     <div class="wrap bar">
       <a class="logo" href="#"><span>FB</span>digital</a>
@@ -44,7 +45,7 @@
           <span class="blob b1"></span><span class="blob b2"></span>
           <div class="phone p1"><img src="assets/katalog/cat-air.webp" width="360" height="740" alt=""></div>
           <div class="phone p2"><img src="assets/katalog/melayu.webp" width="360" height="740" alt=""></div>
-          <span class="sticker s1">Mulai Rp 99rb</span>
+          <span class="sticker s1" id="mulai"></span>
           <span class="sticker s2">Jadi 1x24 jam</span>
           <span class="sticker s3">Revisi 3x</span>
         </div>
@@ -95,8 +96,8 @@
           <p>Opsional, bisa ditambahkan saat pesan.</p>
         </div>
         <div class="addons">
-          <div class="addon"><div><b>Hashtag custom</b><span>Kami buatkan 5-10 pilihan hashtag.</span></div><span class="rp">Rp 15rb</span></div>
-          <div class="addon"><div><b>Link kedua</b><span>Untuk sesi 2 atau ngunduh mantu.</span></div><span class="rp">Rp 35rb</span></div>
+          <div class="addon"><div><b>Hashtag custom</b><span>Kami buatkan 5-10 pilihan hashtag.</span></div><span class="rp" id="rp-hashtag">Rp15rb</span></div>
+          <div class="addon"><div><b>Link kedua</b><span>Untuk sesi 2 atau ngunduh mantu.</span><span class="bonus" id="bonus-link" hidden></span></div><span class="rp" id="rp-link">Rp35rb</span></div>
         </div>
       </div>
     </section>
@@ -160,7 +161,8 @@
     (function () {
       var K = window.KATALOG;
       function wa(text) { return "https://wa.me/" + K.wa + "?text=" + encodeURIComponent(text); }
-      function rp(n) { return "Rp " + n.toLocaleString("id-ID"); }
+      function rp(n) { return "Rp" + n.toLocaleString("id-ID"); }
+      function rb(n) { return "Rp" + Math.round(n / 1000) + "rb"; }
       function el(tag, cls, text) {
         var n = document.createElement(tag);
         if (cls) n.className = cls;
@@ -173,6 +175,49 @@
         a.target = "_blank";
         a.rel = "noopener";
         return a;
+      }
+
+      // Harga promo: aktif hanya di antara tanggal mulai dan selesai, dan selama kuota masih ada
+      var PR = K.promo, kini = Date.now();
+      var promoUsai = kini > Date.parse(PR.selesai) || PR.sisa <= 0;
+      var promoAktif = !promoUsai && kini >= Date.parse(PR.mulai);
+      function harga(t) { return promoAktif ? K.paket[t.paket].promo : promoUsai ? K.paket[t.paket].setelah : t.harga; }
+      // Harga normal di bawah Rp100rb ditulis dalam persen, selebihnya dalam rupiah
+      function potongan(t) {
+        var beda = t.harga - harga(t);
+        return t.harga < 100000 ? "Diskon " + Math.round((beda / t.harga) * 100) + "%" : "Hemat " + rb(beda);
+      }
+      // Isi wadah dengan harga lama (dicoret) dan harga baru. Pembaca layar mendapat keterangan "Harga normal" dan "Harga promo".
+      function isiHarga(wadah, lama, baru) {
+        wadah.textContent = "";
+        wadah.appendChild(el("span", "sr-only", "Harga normal "));
+        wadah.appendChild(el("s", "", lama));
+        wadah.appendChild(el("span", "sr-only", ", harga promo "));
+        wadah.appendChild(document.createTextNode(" "));
+        wadah.appendChild(el("b", "", baru));
+      }
+
+      var termurah = K.tema.filter(function (t) { return t.siap; }).reduce(function (a, b) { return harga(b) < harga(a) ? b : a; });
+      var mulai = document.getElementById("mulai");
+      mulai.textContent = "Mulai " + (promoAktif ? "" : rb(harga(termurah)));
+      if (promoAktif) {
+        mulai.appendChild(el("s", "", rb(termurah.harga)));
+        mulai.appendChild(document.createTextNode(" " + rb(harga(termurah))));
+
+        var bar = document.getElementById("promo");
+        bar.appendChild(el("b", "", PR.nama));
+        bar.appendChild(document.createTextNode(" s/d " + PR.sampai + " \u2014 "));
+        bar.appendChild(el("span", "sisa", "sisa " + PR.sisa + " slot"));
+        bar.hidden = false;
+
+        isiHarga(document.getElementById("rp-hashtag"), "Rp15rb", "Gratis selama promo");
+        // Link kedua gratis hanya selama jatah pemesan pertama masih ada
+        if (PR.kuota - PR.sisa < PR.linkKeduaGratis) {
+          var bonus = document.getElementById("bonus-link");
+          bonus.textContent = "Untuk " + PR.linkKeduaGratis + " pemesan pertama, sesudahnya Rp35rb.";
+          bonus.hidden = false;
+          isiHarga(document.getElementById("rp-link"), "Rp35rb", "Gratis");
+        }
       }
 
       document.querySelectorAll(".wa-link").forEach(function (a) { a.href = wa(a.dataset.text); });
@@ -201,16 +246,22 @@
         c.appendChild(shot);
         var body = el("div");
         var tags = el("div", "tags");
+        if (promoAktif && t.unggulan) tags.appendChild(el("span", "tag tag-unggulan", t.unggulan));
         tags.appendChild(el("span", "tag", t.tag));
         if (t.adat && t.adat !== "Nasional") tags.appendChild(el("span", "tag tag-adat", "Adat " + t.adat));
         body.appendChild(tags);
         body.appendChild(el("h3", "", t.nama));
         if (t.siap) body.appendChild(el("p", "", t.deskripsi));
-        body.appendChild(el("p", "price", rp(t.harga)));
+        var hrg = el("p", "price", rp(harga(t)));
+        if (promoAktif) {
+          isiHarga(hrg, rp(t.harga), rp(harga(t)));
+          hrg.appendChild(el("span", "potongan", potongan(t)));
+        }
+        body.appendChild(hrg);
         if (t.siap) {
           var acts = el("div", "acts");
           acts.appendChild(link("btn btn-light btn-sm", "Demo", t.demo));
-          acts.appendChild(link("btn btn-dark btn-sm", "Pesan", wa("Halo FB Digital, saya mau pesan undangan tema " + t.nama + " (" + rp(t.harga) + ").")));
+          acts.appendChild(link("btn btn-dark btn-sm", "Pesan", wa("Halo FB Digital, saya mau pesan undangan tema " + t.nama + " (" + (promoAktif ? PR.nama + " " : "") + rp(harga(t)) + ").")));
           body.appendChild(acts);
         }
         c.appendChild(body);
